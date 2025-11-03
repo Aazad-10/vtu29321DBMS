@@ -1,0 +1,146 @@
+Vel Tech Rangarajan Dr. Sagunthala R&D Institute of Science and Technology
+ (Deemed to be University Estd. u/s 3 of UGC Act, 1956)
+ School of Computing
+B.Tech. – Computer Science and Engineering
+
+
+Academic Year: 2025–2026
+SUMMER SEMESTER - SS2526
+
+Course Code	: 10211CS207
+Course Name: Database Management Systems
+Slot No	:  S2L5
+
+DBMS TASK – 12 REPORT
+Title: MINI PROJECT
+Submitted by:
+
+VTUNO	REGISTER NUMBER	STUDENT NAME
+VTU29321	24UECS0992	V.AAZAD
+
+TASK 12:MINI PROJECT
+1.E-R Diagram (Suppliers, Products, Sales, Customers)
+The E-R diagram illustrates how suppliers, products, customers, and sales are interrelated within an inventory and sales tracking system. Each entity holds its own primary key, with foreign key relationships defining the links between them. Suppliers provide products, customers make purchases, and each sale can contain multiple sale items. Products are updated as sales occur to maintain accurate stock quantities.
+
+Entities:
+- Supplier(SupplierID PK, Name, Contact, Address)
+- Product(ProductID PK, SupplierID FK, Name, Price, StockQty)
+- Customer(CustomerID PK, Name, Email, Phone)
+- Sale(SaleID PK, CustomerID FK, SaleDate, TotalAmount)
+- SaleItem(SaleItemID PK, SaleID FK, ProductID FK, Qty, UnitPrice)
+
+Relationships:
+1. A Supplier can supply multiple Products.
+2. A Customer can make multiple Sales.
+3. Each Sale contains one or more SaleItems.
+4. Each Product can appear in multiple SaleItems.
+
+This structure supports efficient management of inventory, order fulfillment, and sales reporting, while minimizing redundancy and maintaining consistency through relational integrity constraints.The ER diagram below represents these relationships clearly. 
+
+2. Normalization and Justification
+Database normalization organizes data to minimize redundancy and dependency. Starting from a single large table containing supplier, product, and sales details, we perform normalization to divide it into logical tables.
+
+First Normal Form (1NF): All fields contain atomic values. Repeated groups (like multiple products in one sale) are separated into individual SaleItem entries. Each record is uniquely identified by a primary key.
+
+Second Normal Form (2NF): Non-key attributes must depend on the whole primary key. Product information and supplier information are moved to separate tables so they only depend on their own keys, not partially on SaleID.
+
+Third Normal Form (3NF): Remove transitive dependencies. Attributes like SupplierName or ProductPrice are stored in their respective tables and not repeated in the SaleItem or Sale tables. This reduces update anomalies.
+
+Boyce-Codd Normal Form (BCNF): Every determinant is a candidate key. Dependencies such as Product ? Supplier are handled by creating proper foreign key links to ensure data consistency.
+
+Normalization ensures data integrity, efficient updates, and scalability. It simplifies analytical queries and reduces the risk of inconsistent or redundant da
+
+
+
+
+
+3.SQL Queries (Track Stock, Update Sales Records, View Purchase History)
+1. **Track Stock Levels**
+```sql
+SELECT ProductID, Name, StockQty FROM Product;
+```
+
+2. **Insert Sale and Update Stock**
+```sql
+BEGIN TRANSACTION;
+INSERT INTO Sale(SaleID, CustomerID, SaleDate, TotalAmount) VALUES(1003, 201, '2025-10-20', 150.00);
+INSERT INTO SaleItem(SaleItemID, SaleID, ProductID, Qty, UnitPrice) VALUES(5001, 1003, 101, 2, 50.00);
+UPDATE Product SET StockQty = StockQty - 2 WHERE ProductID = 101;
+COMMIT;
+```
+
+3. **View Purchase History**
+```sql
+SELECT s.SaleID, s.SaleDate, c.Name AS Customer, p.Name AS Product, si.Qty, si.UnitPrice
+FROM Sale s
+JOIN Customer c ON s.CustomerID = c.CustomerID
+JOIN SaleItem si ON s.SaleID = si.SaleID
+JOIN Product p ON si.ProductID = p.ProductID
+ORDER BY s.SaleDate DESC;
+```
+
+Sample output tables are provided below to represent expected query results.
+ProductID	Name	StockQty
+101	Widget A	50
+102	Widget B	20
+103	Widget C	0
+4.Transactions and Atomicity in Stock Updates
+Atomicity ensures that database operations are treated as a single, indivisible unit of work. In a stock management system, multiple actions such as recording a sale, inserting sale items, and updating stock levels must all succeed or all fail together.
+
+For example, if an error occurs during the stock update after the sale record is inserted, the transaction is rolled back, preventing inconsistent data. This protects against issues like reduced stock without a valid sale record.
+
+Using SQL:
+```sql
+BEGIN TRANSACTION;
+UPDATE Product SET StockQty = StockQty - 1 WHERE ProductID = 101;
+INSERT INTO Sale(...) VALUES(...);
+COMMIT;
+```
+
+If any command fails, a `ROLLBACK` ensures the system reverts to its previous consistent state.
+
+This mechanism maintains accuracy even under concurrency, ensuring customers cannot purchase items already sold out.
+
+
+
+
+
+
+
+
+
+
+
+
+
+5.CRUD Operations in SQLite for Sales Tracking
+CRUD stands for Create, Read, Update, and Delete. SQLite supports all four operations through SQL statements that interact with the sales tracking database.
+
+Create:
+```sql
+INSERT INTO Sale(SaleID, CustomerID, SaleDate, TotalAmount) VALUES(1004, 202, '2025-10-20', 300.00);
+```
+
+Read:
+```sql
+SELECT * FROM Sale WHERE SaleID = 1004;
+```
+
+Update:
+```sql
+UPDATE SaleItem SET Qty = 4 WHERE SaleItemID = 5002;
+UPDATE Product SET StockQty = StockQty - 1 WHERE ProductID = 102;
+```
+
+Delete:
+```sql
+DELETE FROM SaleItem WHERE SaleID = 1004;
+DELETE FROM Sale WHERE SaleID = 1004;
+```
+
+These statements are wrapped in transactions for atomic execution, ensuring that any stock or sale adjustment remains accurate and synchronized. This approach provides full control over inventory and sales tracking.
+SaleID	SaleDate	Customer	Product	TotalAmount
+1001	2025-10-18	ABC Ltd	Widget A (2)	200.0
+1002	2025-10-19	John Doe	Widget B (1)	75.0
+ 
+RESULT: Thus the mini project has completed successfully.

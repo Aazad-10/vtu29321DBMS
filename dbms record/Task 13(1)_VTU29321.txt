@@ -1,0 +1,78 @@
+Vel Tech Rangarajan Dr. Sagunthala R&D Institute of Science and Technology
+ (Deemed to be University Estd. u/s 3 of UGC Act, 1956)
+ School of Computing
+B.Tech. – Computer Science and Engineering
+
+
+Academic Year: 2025–2026
+SUMMER SEMESTER - SS2526
+
+Course Code	: 10211CS207
+Course Name: Database Management Systems
+Slot No	:  S2L5
+
+DBMS TASK - 13 REPORT
+Title: Army Supply Chain, Bill of Materials and Maintenance Cost Management
+Submitted by:
+
+VTUNO	REGISTER NUMBER	STUDENT NAME
+VTU29321	24UECS0992	V.AAZAD
+
+Use Case 4: Army Supply Chain, Bill of Materials and Maintenance Cost Management
+Date: 28/10/25
+Aim: To design a database system to track equipment maintenance costs, forecast replacement parts, and perform multidimensional cost analysis for military logistics and support operations.
+SQL Queries:
+1. Create Table CREATE TABLE Equipment(
+  Equip_ID INT PRIMARY KEY,
+  Equip_Name VARCHAR(50),
+  Location VARCHAR(50),
+  Climate VARCHAR(30)
+);
+CREATE TABLE Maintenance(
+  Maint_ID INT PRIMARY KEY,
+  Equip_ID INT,
+  Cost DECIMAL(10,2),
+  Maint_Date DATE,
+  Failure_Rate FLOAT,
+  FOREIGN KEY (Equip_ID) REFERENCES Equipment(Equip_ID)
+); Tables created successfully.
+2. Insert Sample Data INSERT INTO Equipment VALUES
+(1, 'Helicopter', 'Desert Base', 'Hot'),
+(2, 'Tank', 'Mountain Base', 'Cold');
+INSERT INTO Maintenance VALUES
+(101, 1, 50000.00, '2025-06-10', 0.15),
+(102, 2, 30000.00, '2025-07-05', 0.10); 2 Rows inserted in each table.
+Calculate Total Maintenance Cost per Equipment
+SELECT E.Equip_Name, SUM(M.Cost) AS Total_Cost
+FROM Equipment E
+JOIN Maintenance M ON E.Equip_ID = M.Equip_ID
+GROUP BY E.Equip_Name;
+Forecast Replacement Based on Failure Rate
+SELECT E.Equip_Name,
+CASE WHEN Failure_Rate > 0.12 THEN 'High Risk'
+  ELSE 'Normal'
+END AS Maintenance_Priority
+FROM Equipment E
+JOIN Maintenance M ON E.Equip_ID = M.Equip_ID;
+
+Sample Output:
+
+
+Equip_Name	Total_Cost
+Helicopter	50000.00
+
+
+Tank	30000.00					
+Equip_Name	Maintenance_Priority					
+Helicopter	High Risk					
+Tank	Normal					
+
+
+
+
+
+
+
+
+
+Result: The SQL model efficiently tracks maintenance and cost data, enables 'what-if' analysis for deployments, and supports cost forecasting for unpredictable maintenance in defense logistics.
